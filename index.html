@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love Heart</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+.heart{
+  position:relative;
+  width:400px;
+  height:400px;
+}
+
+.text{
+  position:absolute;
+  color:#ff9ad5;
+  font-size:18px;
+  font-family:Arial;
+  text-shadow:0 0 10px white;
+  white-space:nowrap;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{
+    opacity:0.5;
+  }
+  to{
+    opacity:1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart" id="heart"></div>
+
+<script>
+const heart = document.getElementById("heart");
+
+for(let t=0; t<360; t+=4){
+
+  let rad = t * Math.PI / 180;
+
+  let x = 16 * Math.pow(Math.sin(rad),3);
+
+  let y =
+      13 * Math.cos(rad)
+    - 5 * Math.cos(2 * rad)
+    - 2 * Math.cos(3 * rad)
+    - Math.cos(4 * rad);
+
+  let span = document.createElement("span");
+
+  span.className = "text";
+
+  span.innerText = "luvvv uhh chuu";
+
+  span.style.left = (x * 12 + 180) + "px";
+
+  span.style.top = (-y * 12 + 180) + "px";
+
+  heart.appendChild(span);
+}
+</script>
+
+</body>
+</html>
